@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神秘禮物解鎖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Microsoft JhengHei", sans-serif;
+    }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      color: #ffffff;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin: 16px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff6b6b;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #ff5252;
+    }
+    .error {
+      color: #ff8787;
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+    /* 禮物區塊預設隱藏 */
+    #gift-section {
+      display: none;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    .gift-box {
+      font-size: 64px;
+      margin: 16px 0;
+    }
+    .reward-content {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      word-break: break-all;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 密碼輸入區 -->
+    <div id="login-section">
+      <h1>🔒 請輸入通關密碼</h1>
+      <p>輸入正確密碼即可開啟你的專屬禮物</p>
+      <input type="text" id="password-input" placeholder="請輸入密碼..." autocomplete="off">
+      <button onclick="checkPassword()">解鎖禮物</button>
+      <div class="error" id="error-msg"></div>
+    </div>
+
+    <!-- 禮物顯示區 -->
+    <div id="gift-section">
+      <h1>🎉 恭喜解鎖成功！</h1>
+      <div class="gift-box">🎁</div>
+      <p>這是為你準備的專屬禮物：</p>
+      <div class="reward-content">
+        <!-- 這裡可以替換成你想給玩家的內容、兌換碼或下載連結 -->
+        <strong>專屬兌換碼：VIP-2027-AMAZE</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const inputField = document.getElementById("password-input");
+    const errorMsg = document.getElementById("error-msg");
+    const loginSection = document.getElementById("login-section");
+    const giftSection = document.getElementById("gift-section");
+
+    // 支援按 Enter 鍵直接送出
+    inputField.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        checkPassword();
+      }
+    });
+
+    function checkPassword() {
+      // 取得輸入文字並去除前後空白（若希望不區分大小寫，可加上 .toLowerCase()）
+      const userInput = inputField.value.trim();
+
+      if (userInput === "amaze") {
+        loginSection.style.display = "none";
+        giftSection.style.display = "block";
+      } else {
+        errorMsg.textContent = "❌ 密碼錯誤，請再試一次！";
+        inputField.value = "";
+        inputField.focus();
+      }
+    }
+  </script>
+
+</body>
+</html>
